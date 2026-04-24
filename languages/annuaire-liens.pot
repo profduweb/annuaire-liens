@@ -1,0 +1,180 @@
+# Copyright (C) 2026 Votre Nom
+# This file is distributed under the same license as the Annuaire de liens package.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Project-Id-Version: Annuaire de liens 2.0\n"
+"POT-Creation-Date: 2026-03-20 12:00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: annuaire-liens.php
+msgid "Liens"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Lien"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Annuaire"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Tous les liens"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Ajouter un nouveau lien"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Ajouter"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Modifier le lien"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Mettre à jour le lien"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Rechercher un lien"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Aucun lien trouvé"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Aucun lien trouvé dans la corbeille"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Un annuaire de liens web"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Détails du lien"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "URL cible :"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Saisissez l'URL complète (ex: https://www.google.fr)"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "URL du lien"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Import / Export"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Import / Export de liens"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "liens importés avec succès."
+msgstr ""
+
+#: annuaire-liens.php
+msgid "anciens doublons supprimés et remplacés."
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Importer un fichier CSV"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Le fichier doit contenir 4 colonnes (sans en-tête) :"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Exporter tous les liens"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Téléchargez l'intégralité des liens existants dans un fichier CSV."
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Importer"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Exporter en CSV"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Action non autorisée."
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Aucun fichier fourni."
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Le fichier uploadé est invalide."
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Impossible de déplacer le fichier."
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Extension de fichier non autorisée. Autorisées:"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Impossible de vérifier la taille du fichier."
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Le fichier est trop volumineux. Taille maximale:"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Le fichier est vide."
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Type MIME non autorisé:"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "L'URL est vide."
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Format d'URL invalide."
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Schéma d'URL non autorisé:"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Schéma d'URL non supporté:"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Trop d'imports. Limite:"
+msgstr ""
+
+#: annuaire-liens.php
+msgid "par heure. Attendez et réessayez."
+msgstr ""
+
+#: annuaire-liens.php
+msgid "Impossible de lire le fichier."
+msgstr ""

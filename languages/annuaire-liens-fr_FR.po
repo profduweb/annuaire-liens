@@ -1,0 +1,140 @@
+# Copyright (C) 2026 Votre Nom
+# This file is distributed under the same license as the Annuaire de liens package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Annuaire de liens 2.0\n"
+"Report-Msgid-Bugs-To: https://example.com/support\n"
+"POT-Creation-Date: 2026-03-20 12:00:00+0000\n"
+"PO-Revision-Date: 2026-03-20 12:00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Français\n"
+"Language: fr_FR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Liens"
+msgstr "Liens"
+
+msgid "Lien"
+msgstr "Lien"
+
+msgid "Annuaire"
+msgstr "Annuaire"
+
+msgid "Tous les liens"
+msgstr "Tous les liens"
+
+msgid "Ajouter un nouveau lien"
+msgstr "Ajouter un nouveau lien"
+
+msgid "Ajouter"
+msgstr "Ajouter"
+
+msgid "Modifier le lien"
+msgstr "Modifier le lien"
+
+msgid "Mettre à jour le lien"
+msgstr "Mettre à jour le lien"
+
+msgid "Rechercher un lien"
+msgstr "Rechercher un lien"
+
+msgid "Aucun lien trouvé"
+msgstr "Aucun lien trouvé"
+
+msgid "Aucun lien trouvé dans la corbeille"
+msgstr "Aucun lien trouvé dans la corbeille"
+
+msgid "Un annuaire de liens web"
+msgstr "Un annuaire de liens web"
+
+msgid "Détails du lien"
+msgstr "Détails du lien"
+
+msgid "URL cible :"
+msgstr "URL cible :"
+
+msgid "Saisissez l'URL complète (ex: https://www.google.fr)"
+msgstr "Saisissez l'URL complète (ex: https://www.google.fr)"
+
+msgid "URL du lien"
+msgstr "URL du lien"
+
+msgid "Import / Export"
+msgstr "Import / Export"
+
+msgid "Import / Export de liens"
+msgstr "Import / Export de liens"
+
+msgid "liens importés avec succès."
+msgstr "liens importés avec succès."
+
+msgid "anciens doublons supprimés et remplacés."
+msgstr "anciens doublons supprimés et remplacés."
+
+msgid "Importer un fichier CSV"
+msgstr "Importer un fichier CSV"
+
+msgid "Le fichier doit contenir 4 colonnes (sans en-tête) :"
+msgstr "Le fichier doit contenir 4 colonnes (sans en-tête) :"
+
+msgid "Exporter tous les liens"
+msgstr "Exporter tous les liens"
+
+msgid "Téléchargez l'intégralité des liens existants dans un fichier CSV."
+msgstr "Téléchargez l'intégralité des liens existants dans un fichier CSV."
+
+msgid "Importer"
+msgstr "Importer"
+
+msgid "Exporter en CSV"
+msgstr "Exporter en CSV"
+
+msgid "Action non autorisée."
+msgstr "Action non autorisée."
+
+msgid "Aucun fichier fourni."
+msgstr "Aucun fichier fourni."
+
+msgid "Le fichier uploadé est invalide."
+msgstr "Le fichier uploadé est invalide."
+
+msgid "Impossible de déplacer le fichier."
+msgstr "Impossible de déplacer le fichier."
+
+msgid "Extension de fichier non autorisée. Autorisées:"
+msgstr "Extension de fichier non autorisée. Autorisées:"
+
+msgid "Impossible de vérifier la taille du fichier."
+msgstr "Impossible de vérifier la taille du fichier."
+
+msgid "Le fichier est trop volumineux. Taille maximale:"
+msgstr "Le fichier est trop volumineux. Taille maximale:"
+
+msgid "Le fichier est vide."
+msgstr "Le fichier est vide."
+
+msgid "Type MIME non autorisé:"
+msgstr "Type MIME non autorisé:"
+
+msgid "L'URL est vide."
+msgstr "L'URL est vide."
+
+msgid "Format d'URL invalide."
+msgstr "Format d'URL invalide."
+
+msgid "Schéma d'URL non autorisé:"
+msgstr "Schéma d'URL non autorisé:"
+
+msgid "Schéma d'URL non supporté:"
+msgstr "Schéma d'URL non supporté:"
+
+msgid "Trop d'imports. Limite:"
+msgstr "Trop d'imports. Limite:"
+
+msgid "par heure. Attendez et réessayez."
+msgstr "par heure. Attendez et réessayez."
+
+msgid "Impossible de lire le fichier."
+msgstr "Impossible de lire le fichier."

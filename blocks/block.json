@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "annuaire-liens/display-block",
+	"version": "5.0.1",
+	"title": "Annuaire de liens",
+	"category": "widgets",
+	"icon": "admin-links",
+	"description": "Affiche les liens de l'annuaire avec options de filtrage et pagination.",
+	"keywords": [ "liens", "annuaire", "directory", "links" ],
+	"textdomain": "annuaire-liens",
+	"editorScript": "file:./annuaire-block.js",
+	"editorStyle": "file:../assets/css/gutenberg-block-editor.css",
+	"style": "file:../assets/css/gutenberg-block.css",
+	"supports": {
+		"align": true,
+		"html": false
+	},
+	"attributes": {
+		"categories": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "string"
+			}
+		},
+		"postsPerPage": {
+			"type": "number",
+			"default": 12
+		},
+		"orderBy": {
+			"type": "string",
+			"default": "title",
+			"enum": [ "title", "date", "rand" ]
+		},
+		"displayStyle": {
+			"type": "string",
+			"default": "simple",
+			"enum": [ "simple", "with-description", "grid" ]
+		},
+		"enablePagination": {
+			"type": "boolean",
+			"default": true
+		},
+		"selectAllCategories": {
+			"type": "boolean",
+			"default": true
+		}
+	}
+}
