@@ -150,14 +150,22 @@ class AL_Gutenberg_Block {
 			<?php if ($is_filtered):
 				$filtered_term = get_term_by('slug', $filtered_cat_slug, 'category');
 				$filtered_name = $filtered_term ? $filtered_term->name : $filtered_cat_slug;
-			?>
+				?>
 				<div class="annuaire-filter-header">
 					<a href="<?php echo esc_url($base_url); ?>" class="annuaire-back-link">← <?php esc_html_e('Tous les liens', 'annuaire-liens'); ?></a>
-					<h3 class="annuaire-filter-title"><?php echo esc_html($filtered_name); ?>
-						<span class="annuaire-filter-count">(<?php echo intval($query->found_posts); ?>)</span>
-					</h3>
+					<?php
+					if ($display_style === 'grid') {
+						$this->render_quick_navigation($categories, $select_all, $base_url, $filtered_cat_slug, $block_id);
+					}
+					?>
 				</div>
 			<?php endif; ?>
+
+			<?php
+			if (!$is_filtered && $display_style === 'grid') {
+				$this->render_quick_navigation($categories, $select_all, $base_url, $filtered_cat_slug, $block_id);
+			}
+			?>
 
 			<div class="annuaire-links-container <?php echo esc_attr('display-' . ($is_filtered ? 'simple' : $display_style)); ?>">
 				<?php
@@ -212,6 +220,97 @@ class AL_Gutenberg_Block {
 	}
 
 	/**
+	 * Get the categories used by the Gutenberg block quick navigation.
+	 */
+	private function get_quick_navigation_terms($categories, $select_all) {
+		if (!$select_all && empty($categories)) {
+			return array();
+		}
+
+		$args = array(
+			'taxonomy'   => 'category',
+			'hide_empty' => true,
+			'orderby'    => 'name',
+			'order'      => 'ASC',
+		);
+
+		if (!$select_all && !empty($categories)) {
+			$args['slug'] = array_map('sanitize_text_field', $categories);
+		}
+
+		$terms = get_terms($args);
+		if (is_wp_error($terms) || empty($terms)) {
+			return array();
+		}
+
+		return array_values(array_filter($terms, function($term) {
+			if (in_array($term->slug, array('uncategorized', 'non-classe'), true)) {
+				return false;
+			}
+
+			return $this->get_term_published_link_count($term->slug) > 0;
+		}));
+	}
+
+	/**
+	 * Count published directory links in a category.
+	 */
+	private function get_term_published_link_count($term_slug) {
+		$link_ids = get_posts(array(
+			'post_type'              => 'dynamic_link',
+			'post_status'            => 'publish',
+			'posts_per_page'         => -1,
+			'fields'                 => 'ids',
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
+			'tax_query'              => array(
+				array(
+					'taxonomy' => 'category',
+					'field'    => 'slug',
+					'terms'    => array($term_slug),
+					'operator' => 'IN',
+				),
+			),
+		));
+
+		return count($link_ids);
+	}
+
+	/**
+	 * Render a quick category navigation select above the grid.
+	 */
+	private function render_quick_navigation($categories, $select_all, $base_url, $filtered_cat_slug, $block_id) {
+		$terms = $this->get_quick_navigation_terms($categories, $select_all);
+		if (empty($terms)) {
+			return;
+		}
+
+		$select_id = $block_id . '-quick-nav';
+		?>
+		<div class="annuaire-quick-nav<?php echo $filtered_cat_slug ? ' is-filtered' : ''; ?>">
+			<label class="annuaire-quick-nav-label" for="<?php echo esc_attr($select_id); ?>">
+				<?php esc_html_e('Navigation rapide', 'annuaire-liens'); ?>
+			</label>
+			<select
+				id="<?php echo esc_attr($select_id); ?>"
+				class="annuaire-quick-nav-select"
+				onchange="if (this.value) { window.location.href = this.value; }"
+			>
+				<option value="<?php echo esc_url($base_url); ?>" <?php selected('', $filtered_cat_slug); ?>>
+					<?php esc_html_e('Toutes les catégories', 'annuaire-liens'); ?>
+				</option>
+				<?php foreach ($terms as $term): ?>
+					<option value="<?php echo esc_url(add_query_arg('al-cat', $term->slug, $base_url)); ?>" <?php selected($term->slug, $filtered_cat_slug); ?>>
+						<?php echo esc_html(sprintf('%s (%d)', $term->name, $this->get_term_published_link_count($term->slug))); ?>
+					</option>
+				<?php endforeach; ?>
+			</select>
+		</div>
+		<?php
+	}
+
+	/**
 	 * Render admin edit pencil icon
 	 */
 	private function render_edit_link($post_id) {
@@ -247,6 +346,40 @@ class AL_Gutenberg_Block {
 		<?php
 	}
 
+	/**
+	 * Build the browser-loaded favicon URL for a link.
+	 */
+	private function get_favicon_url($url) {
+		$host = $url ? wp_parse_url($url, PHP_URL_HOST) : '';
+		if (!$host) {
+			return '';
+		}
+
+		return 'https://' . strtolower($host) . '/favicon.ico';
+	}
+
+	private function render_favicon($url) {
+		$favicon_url = $this->get_favicon_url($url);
+		if (!$favicon_url) {
+			return;
+		}
+		?>
+		<span class="annuaire-favicon-wrap" aria-hidden="true">
+			<img
+				src="<?php echo esc_url($favicon_url); ?>"
+				class="annuaire-favicon"
+				alt=""
+				width="24"
+				height="24"
+				loading="lazy"
+				decoding="async"
+				referrerpolicy="no-referrer"
+				onerror="this.parentNode.style.display='none';"
+			>
+		</span>
+		<?php
+	}
+
 	private function render_simple_list($posts) {
 		?>
 		<ul class="annuaire-simple-list">
@@ -256,9 +389,17 @@ class AL_Gutenberg_Block {
 			?>
 				<li class="annuaire-simple-item">
 					<div class="annuaire-item-header">
-						<a href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener nofollow" class="annuaire-link-title">
-							<?php echo esc_html($post->post_title); ?>
-						</a>
+						<?php $this->render_favicon($url); ?>
+						<div class="annuaire-simple-main">
+							<a href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener nofollow" class="annuaire-link-title">
+								<?php echo esc_html($post->post_title); ?>
+							</a>
+							<?php if (!empty($post->post_content)): ?>
+								<p class="annuaire-simple-description">
+									<?php echo wp_kses_post(wp_trim_words($post->post_content, 12, '...')); ?>
+								</p>
+							<?php endif; ?>
+						</div>
 						<?php $this->render_edit_link($post->ID); ?>
 					</div>
 					<?php $this->render_category_tags($terms); ?>
@@ -287,7 +428,7 @@ class AL_Gutenberg_Block {
 
 					<?php if (!empty($post->post_content)): ?>
 						<p class="annuaire-item-description">
-							<?php echo wp_kses_post(wp_trim_words($post->post_content, 20, '...')); ?>
+							<?php echo wp_kses_post(wp_trim_words($post->post_content, 14, '...')); ?>
 						</p>
 					<?php endif; ?>
 
@@ -310,12 +451,13 @@ class AL_Gutenberg_Block {
 				$terms  = $this->get_filtered_terms($post->ID);
 				$domain = $url ? wp_parse_url($url, PHP_URL_HOST) : '';
 			?>
-				<div class="annuaire-grid-item">
-					<div class="annuaire-grid-item-content">
-						<div class="annuaire-item-header">
-							<h3 class="annuaire-item-title">
-								<a href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener nofollow">
-									<?php echo esc_html($post->post_title); ?>
+					<div class="annuaire-grid-item">
+						<div class="annuaire-grid-item-content">
+							<div class="annuaire-item-header">
+								<?php $this->render_favicon($url); ?>
+								<h3 class="annuaire-item-title">
+									<a href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener nofollow">
+										<?php echo esc_html($post->post_title); ?>
 								</a>
 							</h3>
 							<?php $this->render_edit_link($post->ID); ?>
@@ -323,7 +465,7 @@ class AL_Gutenberg_Block {
 
 						<?php if (!empty($post->post_content)): ?>
 							<p class="annuaire-item-description">
-								<?php echo wp_kses_post(wp_trim_words($post->post_content, 15, '...')); ?>
+								<?php echo wp_kses_post(wp_trim_words($post->post_content, 10, '...')); ?>
 							</p>
 						<?php endif; ?>
 

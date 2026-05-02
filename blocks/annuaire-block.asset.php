@@ -8,5 +8,5 @@ return array(
 		'wp-components',
 		'wp-data',
 	),
-	'version' => '5.0.0',
+	'version' => '5.0.2',
 );

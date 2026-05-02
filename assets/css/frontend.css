@@ -29,7 +29,7 @@
 }
 
 .annuaire-liens-cols-3 {
-	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .annuaire-liens-cols-4 {
@@ -79,6 +79,33 @@
 	border-color: #0073aa;
 	box-shadow: 0 8px 16px rgba(0, 115, 170, 0.15);
 	transform: translateY(-2px);
+}
+
+.al-link-heading,
+.al-card-heading {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.al-link-favicon,
+.al-card-favicon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 42px;
+	width: 42px;
+	height: 42px;
+	border-radius: 10px;
+	background: #f6f8fb;
+	border: 1px solid #e5eaf0;
+}
+
+.al-link-favicon img,
+.al-card-favicon img {
+	width: 24px;
+	height: 24px;
+	object-fit: contain;
 }
 
 .al-link-title {

@@ -120,15 +120,18 @@ class AL_Shortcode {
 				?>
 				<div class="al-grid-item">
 					<div class="al-link-card">
-						<h3 class="al-link-title">
-							<a href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener nofollow">
-								<?php echo esc_html($post->post_title); ?>
-							</a>
-						</h3>
+						<div class="al-link-heading">
+							<?php $this->render_favicon($url, 'al-link-favicon'); ?>
+							<h3 class="al-link-title">
+								<a href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener nofollow">
+									<?php echo esc_html($post->post_title); ?>
+								</a>
+							</h3>
+						</div>
 
 						<?php if ($show_desc && !empty($post->post_content)): ?>
 							<div class="al-link-description">
-								<?php echo wp_kses_post(wp_trim_words($post->post_content, 20, '...')); ?>
+								<?php echo wp_kses_post(wp_trim_words($post->post_content, 12, '...')); ?>
 							</div>
 						<?php endif; ?>
 
@@ -215,13 +218,16 @@ class AL_Shortcode {
 				?>
 				<div class="al-card">
 					<div class="al-card-header">
-						<h3 class="al-card-title"><?php echo esc_html($post->post_title); ?></h3>
+						<div class="al-card-heading">
+							<?php $this->render_favicon($url, 'al-card-favicon'); ?>
+							<h3 class="al-card-title"><?php echo esc_html($post->post_title); ?></h3>
+						</div>
 					</div>
 
 					<div class="al-card-body">
 						<?php if ($show_desc && !empty($post->post_content)): ?>
 							<p class="al-card-description">
-								<?php echo wp_kses_post(wp_trim_words($post->post_content, 30, '...')); ?>
+								<?php echo wp_kses_post(wp_trim_words($post->post_content, 14, '...')); ?>
 							</p>
 						<?php endif; ?>
 
@@ -253,6 +259,49 @@ class AL_Shortcode {
 	}
 
 	/**
+	 * Build the browser-loaded favicon URL for a link.
+	 *
+	 * @param string $url Link URL.
+	 * @return string Favicon URL or empty string.
+	 */
+	private function get_favicon_url($url) {
+		$host = $url ? wp_parse_url($url, PHP_URL_HOST) : '';
+		if (!$host) {
+			return '';
+		}
+
+		return 'https://' . strtolower($host) . '/favicon.ico';
+	}
+
+	/**
+	 * Render a favicon image that hides itself when the site has no favicon.
+	 *
+	 * @param string $url Link URL.
+	 * @param string $class_name Extra class name.
+	 * @return void
+	 */
+	private function render_favicon($url, $class_name) {
+		$favicon_url = $this->get_favicon_url($url);
+		if (!$favicon_url) {
+			return;
+		}
+		?>
+		<span class="<?php echo esc_attr($class_name); ?>" aria-hidden="true">
+			<img
+				src="<?php echo esc_url($favicon_url); ?>"
+				alt=""
+				width="24"
+				height="24"
+				loading="lazy"
+				decoding="async"
+				referrerpolicy="no-referrer"
+				onerror="this.parentNode.style.display='none';"
+			>
+		</span>
+		<?php
+	}
+
+	/**
 	 * Enqueue frontend styles
 	 *
 	 * @return void
@@ -262,7 +311,7 @@ class AL_Shortcode {
 			'annuaire-liens-frontend',
 			dirname(plugin_dir_url(__FILE__)) . '/assets/css/frontend.css',
 			array(),
-			'5.0.0'
+			defined('AL_VERSION') ? AL_VERSION : '5.0.1'
 		);
 	}
 }

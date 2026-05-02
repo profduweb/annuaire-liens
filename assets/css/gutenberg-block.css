@@ -34,6 +34,83 @@
 }
 
 /* ==========================================================================
+   Navigation rapide
+   ========================================================================== */
+
+.annuaire-quick-nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0 0 18px;
+	padding: 14px 16px;
+	background: var(--al-color-card-bg);
+	border: 1px solid var(--al-color-border);
+	border-radius: var(--al-radius);
+	box-shadow: var(--al-shadow);
+}
+
+.annuaire-filter-header + .annuaire-quick-nav {
+	margin-top: -0.5rem;
+}
+
+.annuaire-quick-nav.is-filtered {
+	box-shadow: none;
+}
+
+.annuaire-filter-header .annuaire-quick-nav {
+	flex: 1 1 auto;
+	justify-content: flex-end;
+	margin: 0 0 0 auto;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.annuaire-filter-header .annuaire-quick-nav-label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.annuaire-filter-header .annuaire-quick-nav-select {
+	width: min(100%, 420px);
+}
+
+.annuaire-quick-nav-label {
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: var(--al-color-text);
+	white-space: nowrap;
+}
+
+.annuaire-quick-nav-select {
+	width: min(100%, 360px);
+	min-height: 42px;
+	padding: 0 42px 0 14px;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	border-radius: 8px;
+	background-color: #fff;
+	color: var(--al-color-text);
+	font: inherit;
+	font-size: 0.95rem;
+	cursor: pointer;
+}
+
+.annuaire-quick-nav-select:focus {
+	outline: 2px solid rgba(255, 102, 3, 0.25);
+	border-color: var(--al-color-accent);
+}
+
+/* ==========================================================================
    Liste simple
    ========================================================================== */
 
@@ -59,6 +136,34 @@
 	border-bottom: none;
 }
 
+.annuaire-simple-item .annuaire-item-header {
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.annuaire-simple-item .annuaire-favicon-wrap {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 36px;
+	width: 36px;
+	height: 36px;
+	border-radius: 9px;
+	background: var(--al-color-bg);
+	border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.annuaire-simple-item .annuaire-favicon {
+	width: 22px;
+	height: 22px;
+	object-fit: contain;
+}
+
+.annuaire-simple-main {
+	flex: 1;
+	min-width: 0;
+}
+
 .annuaire-simple-item .annuaire-link-title {
 	color: var(--al-color-text);
 	text-decoration: none;
@@ -71,10 +176,18 @@
 	color: var(--al-color-accent);
 }
 
+.annuaire-simple-description {
+	margin: 0.2rem 0 0;
+	color: var(--al-color-muted);
+	font-size: 0.82rem;
+	line-height: 1.35;
+}
+
 .annuaire-simple-item .annuaire-item-categories {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.35rem;
+	margin-left: 48px;
 }
 
 .annuaire-simple-item .annuaire-category-tag {
@@ -288,7 +401,7 @@ a.annuaire-category-tag:hover,
 
 .annuaire-grid-list {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 24px;
 	list-style: none;
 	padding: 0;
@@ -316,6 +429,24 @@ a.annuaire-category-tag:hover,
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
+}
+
+.annuaire-grid-item .annuaire-favicon-wrap {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 42px;
+	width: 42px;
+	height: 42px;
+	border-radius: 10px;
+	background: var(--al-color-bg);
+	border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.annuaire-grid-item .annuaire-favicon {
+	width: 24px;
+	height: 24px;
+	object-fit: contain;
 }
 
 .annuaire-grid-item .annuaire-item-title {
@@ -471,8 +602,51 @@ a.annuaire-category-tag:hover,
 		margin: 1rem 0;
 	}
 
+	.annuaire-quick-nav {
+		align-items: stretch;
+		flex-direction: column;
+		gap: 8px;
+		padding: 12px;
+	}
+
+	.annuaire-quick-nav-label {
+		white-space: normal;
+	}
+
+	.annuaire-quick-nav-select {
+		width: 100%;
+	}
+
+	.annuaire-filter-header .annuaire-quick-nav {
+		flex-basis: 100%;
+		margin-left: 0;
+		width: 100%;
+	}
+
+	.annuaire-filter-header .annuaire-quick-nav-select {
+		width: 100%;
+	}
+
 	.annuaire-simple-item {
 		padding: 0.5rem 0;
+	}
+
+	.annuaire-simple-item .annuaire-item-header {
+		gap: 10px;
+	}
+
+	.annuaire-simple-item .annuaire-favicon-wrap {
+		flex-basis: 34px;
+		width: 34px;
+		height: 34px;
+	}
+
+	.annuaire-simple-description {
+		font-size: 0.8rem;
+	}
+
+	.annuaire-simple-item .annuaire-item-categories {
+		margin-left: 44px;
 	}
 
 	.annuaire-description-item {

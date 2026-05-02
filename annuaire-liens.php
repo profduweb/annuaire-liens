@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Annuaire de liens
  * Description: Un annuaire de liens web organisé par catégories, 100% natif WordPress.
- * Version:     5.0.1
+ * Version:     5.0.2
  * Author:      Mat
  * Author URI:  https://profduweb.com
  * License:     GPL v2 or later
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AL_VERSION', '5.0.1' );
+define( 'AL_VERSION', '5.0.2' );
 
 // Load helper classes
 require_once dirname( __FILE__ ) . '/includes/class-al-file-validator.php';
