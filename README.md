@@ -11,6 +11,18 @@ Plugin WordPress pour créer et gérer un annuaire de liens organisé par catég
 - Catégories hiérarchiques.
 - Validation des fichiers CSV et des URL.
 
+## Nouveautés 5.0.2
+
+- Ajout des favicons dynamiques dans les cartes de la grille et dans les listes filtrées.
+- Grille Gutenberg ajustée à deux cartes par ligne pour améliorer la lisibilité des titres.
+- Descriptions raccourcies sous les titres pour alléger les cartes.
+- Navigation rapide au-dessus de la grille Gutenberg avec liste déroulante des catégories sélectionnées dans le bloc.
+- Les catégories vides ne sont plus affichées dans le menu rapide.
+- Compteurs de liens affichés directement dans la liste déroulante, par exemple `ia (2)`.
+- En vue filtrée, la barre affiche seulement le bouton de retour et le menu rapide.
+- En vue filtrée, chaque lien affiche maintenant le favicon, le titre et une courte description.
+- Versions du plugin, du bloc et des assets synchronisées en `5.0.2`.
+
 ## Sécurité
 
 La version publique `5.0.1` inclut plusieurs durcissements:
